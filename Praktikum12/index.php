@@ -21,7 +21,7 @@ var_dump($_SERVER);
 $mahasiswa = [
     [
         'id' => 1,
-        'nama' => 'Patrik',
+        'nama' => $_POST['nama'] ?? 'Patrik',
         'nim' => '2511102441301',
         'nilai' => 100
     ],
@@ -47,7 +47,7 @@ $mahasiswa = [
             <?php foreach ($mahasiswa as $mhs) : ?>
             <tr>
                 <td><?php echo $mhs['id']; ?></td>
-                <td><a href="mahasiswa.php?nama=<?php echo urlencode($mhs['nama']); ?>&nim=<?php echo $mhs['nim']; ?>&nilai=<?php echo $mhs['nilai']; ?>"><?php echo $mhs['nama']; ?></a></td>
+                <td><a href="mahasiswa.php?nama=<?php echo urlencode($mhs['nama']); ?>&nim=<?php echo $mhs['nim']; ?>&nilai=<?php echo $mhs['nilai']; ?>"><?php echo htmlspecialchars($mhs['nama']); ?></a></td>
             </tr>
             <?php endforeach; ?>
         </tbody>
