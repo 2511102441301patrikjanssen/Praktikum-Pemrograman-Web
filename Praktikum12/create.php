@@ -10,7 +10,7 @@
     <form action="index.php" method="post">
         <div>
             <label>Input Nama</label>
-            <input type="text" name="nama">
+            <input type="text" name="nama" required>
             <button type="submit">Simpan</button>
         </div>
     </form>
