@@ -7,7 +7,7 @@
 </head>
 <body>
     <h1>Input Data Mahasiswa</h1>
-    <form action="">
+    <form action="index.php" method="post">
         <div>
             <label>Input Nama</label>
             <input type="text" name="nama">
