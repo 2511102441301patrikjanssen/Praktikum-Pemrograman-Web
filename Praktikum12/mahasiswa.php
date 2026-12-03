@@ -1,18 +1,25 @@
-<?php
-
-// varibel scope
-$x = 10;
-
-function tampil(){
-    global $x;
-    return $x;
-}
-
-// variabel superglobal => array associative
-
-$_GET['nama'] = "doni";
-
-var_dump($x);
-var_dump($_GET);
-
-?>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h1>Detail Mahasiswa</h1>
+    <table>
+        <thead>
+            <th>Nama</th>
+            <th>NIM</th>
+            <th>Nilai</th>
+        </thead>
+        <tbody>
+            <tr>
+                <td><?php echo htmlspecialchars($_GET['nama'] ?? ''); ?></td>
+                <td><?php echo htmlspecialchars($_GET['nim'] ?? ''); ?></td>
+                <td><?php echo htmlspecialchars($_GET['nilai'] ?? ''); ?></td>
+            </tr>
+        </tbody>
+    </table>
+</body>
+</html>
