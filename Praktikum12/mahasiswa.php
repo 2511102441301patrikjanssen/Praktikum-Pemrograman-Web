@@ -1,3 +1,15 @@
+<?php
+    if(isset($_GET['nama']) && isset($_GET['nim']) && isset($_GET['nilai'])){
+        $nama = $_GET['nama'];
+        $nim = $_GET['nim'];
+        $nilai = $_GET['nilai'];
+    } else {
+        //redirect
+        header("Location: index.php");
+        exit;
+    }
+?>
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -15,9 +27,9 @@
         </thead>
         <tbody>
             <tr>
-                <td><?php echo htmlspecialchars($_GET['nama'] ?? ''); ?></td>
-                <td><?php echo htmlspecialchars($_GET['nim'] ?? ''); ?></td>
-                <td><?php echo htmlspecialchars($_GET['nilai'] ?? ''); ?></td>
+                <td><?php echo htmlspecialchars($nama); ?></td>
+                <td><?php echo htmlspecialchars($nim); ?></td>
+                <td><?php echo htmlspecialchars($nilai); ?></td>
             </tr>
         </tbody>
     </table>
