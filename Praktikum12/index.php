@@ -37,6 +37,7 @@ $mahasiswa = [
 </head>
 <body>
     <h1>Data Mahasiswa</h1>
+    <a href="create.php">Tambah Data Mahasiswa</a>
     <table>
         <thead>
             <th>No</th>
