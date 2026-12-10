@@ -1,3 +1,13 @@
+<?php
+require 'koneksi.php';
+
+//mengambil data dari tabel mahasiswa
+$data = $pdo->query("SELECT * FROM mahasiswa ORDER BY id DESC");
+$mahasiswa = $data->fetchAll(PDO::FETCH_ASSOC);
+
+?>
+
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -20,18 +30,22 @@
                 <th>Aksi</th>
             </tr>
         </thead>
-
         <tbody>
-            <tr>
-                <td>1</td>
-                <td>12345</td>
-                <td>Doni</td>
-                <td>Teknik Informatika</td>
-                <td>
-                    <a href="" class="btn-edit">Edit</a>
-                    <a href="" class="btn-hapus">Hapus</a>
-                </td>
-            </tr>
+            <?php $no = 1;
+                foreach ($mahasiswa as $mhs) : ?>
+                <tr>
+                    <td><?php echo $no++ ?></td>
+                    <td><?php echo $mhs['nim'] ?></td>
+                    <td><?php echo $mhs['nama'] ?></td>
+                    <td><?php echo $mhs['jurusan'] ?></td>
+                    <td>
+                        <a href="" class="btn-edit">Edit</a>
+                        <a href="" class="btn-hapus">Hapus</a>
+                    </td>
+                </tr>
+            <?php endforeach ?>
+
+
         </tbody>
     </table>
 </body>
