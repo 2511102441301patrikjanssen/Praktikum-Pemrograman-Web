@@ -7,7 +7,6 @@ $mahasiswa = $data->fetchAll(PDO::FETCH_ASSOC);
 
 ?>
 
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -18,7 +17,7 @@ $mahasiswa = $data->fetchAll(PDO::FETCH_ASSOC);
 </head>
 <body>
     <h1>Data Mahasiswa</h1>
-    <a href="" class="btn-tambah">+ Tambah Mahasiswa</a>
+    <a href="create.php" class="btn-tambah">+ Tambah Mahasiswa</a>
 
     <table>
         <thead>
@@ -35,16 +34,19 @@ $mahasiswa = $data->fetchAll(PDO::FETCH_ASSOC);
                 foreach ($mahasiswa as $mhs) : ?>
                 <tr>
                     <td><?php echo $no++ ?></td>
-                    <td><?php echo $mhs['nim'] ?></td>
-                    <td><?php echo $mhs['nama'] ?></td>
-                    <td><?php echo $mhs['jurusan'] ?></td>
+                    <td><?php echo htmlspecialchars($mhs['nim']) ?></td>
+                    <td><?php echo htmlspecialchars($mhs['nama']) ?></td>
+                    <td><?php echo htmlspecialchars($mhs['jurusan']) ?></td>
                     <td>
-                        <a href="" class="btn-edit">Edit</a>
-                        <a href="" class="btn-hapus">Hapus</a>
+                        <a href="edit.php?id=<?= $mhs['id'] ?>" class="btn-edit">Edit</a>
+
+                        <form action="delete.php" method="post" style="display: inline;">
+                            <input type="hidden" name="id" value="<?= $mhs['id'] ?>">
+                            <button type="submit" class="btn-hapus" onclick="return confirm('Yakin ingin menghapus data?')">Hapus</button>
+                        </form>
                     </td>
                 </tr>
             <?php endforeach ?>
-
 
         </tbody>
     </table>
