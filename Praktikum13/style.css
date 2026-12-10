@@ -9,7 +9,6 @@ table {
     margin-top: 15px;
 }
 
-
 th, td {
     border: 1px solid #ddd;
     padding: 10px;
@@ -20,18 +19,23 @@ th {
     background-color: #3110ee;
 }
 
-a {
+a, button {
+    display: inline-block;
     text-decoration: none;
     padding: 5px 10px;
     border-radius: 4px;
-
+    font-family: Arial, sans-serif;
+    font-size: 16px;
+    line-height: 20px;
+    border: none;
+    cursor: pointer;
+    vertical-align: middle;
 }
 
 .btn-tambah{
     background: #4CAF50;
     color: white;
 }
-
 
 .btn-hapus{
     background-color: #f44336;
@@ -40,5 +44,4 @@ a {
 
 .btn-edit{
     background-color: #efdf05;
-    
 }
