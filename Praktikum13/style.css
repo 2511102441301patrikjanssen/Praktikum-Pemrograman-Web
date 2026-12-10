@@ -1,4 +1,4 @@
-body{
+body {
     font-family: Arial, sans-serif;
     margin: 40px;
 }
@@ -16,7 +16,7 @@ th, td {
 }
 
 th {
-    background-color: #3110ee;
+    background-color: #f2f2f2;
 }
 
 a, button {
@@ -32,16 +32,32 @@ a, button {
     vertical-align: middle;
 }
 
-.btn-tambah{
-    background: #4CAF50;
+.btn-tambah {
+    background-color: #4CAF50;
     color: white;
 }
 
-.btn-hapus{
+.btn-hapus {
     background-color: #f44336;
     color: white;
 }
 
-.btn-edit{
-    background-color: #efdf05;
+.btn-edit {
+    background-color: #ffc107;
+    color: black;
+}
+
+label {
+    display: block;
+    margin-bottom: 5px;
+}
+
+input[type="text"] {
+    display: block;
+    width: 300px;
+    padding: 10px;
+    margin-bottom: 15px;
+    border: 1px solid #aaa;
+    border-radius: 4px;
+    font-size: 16px;
 }
